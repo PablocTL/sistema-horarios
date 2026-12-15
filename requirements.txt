@@ -1,0 +1,3 @@
+# El núcleo algorítmico usa SOLO la biblioteca estándar de Python (3.10 o superior).
+# rich es opcional: solo dibuja las tablas de la consola (sin él se usa texto plano).
+rich>=13.0
