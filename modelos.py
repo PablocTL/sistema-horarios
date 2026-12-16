@@ -3,6 +3,25 @@ from typing import Optional
 
 Franja = tuple[int, int]  # (día, sesión)
 
+def _validar_franja(dia: int, sesion: int) -> None:
+    if type(dia) is not int or type(sesion) is not int:
+        raise ValueError("El día y la sesión deben ser enteros.")
+    if not 0 <= dia <= 4:
+        raise ValueError("El día debe estar entre 0 (lunes) y 4 (viernes).")
+    if not 0 <= sesion <= 5:
+        raise ValueError("La sesión debe estar entre 0 y 5.")
+
+
+def _validar_disponibilidad(disponibilidad):
+    if disponibilidad is None:
+        return
+    for franja in disponibilidad:
+        if not isinstance(franja, tuple) or len(franja) != 2:
+            raise ValueError("Cada franja debe ser un par (día, sesión).")
+        _validar_franja(*franja)
+
+
+
 @dataclass
 class Profesor:
     id: str
@@ -10,8 +29,12 @@ class Profesor:
     asignaturas_que_puede_impartir: set[str]
     disponibilidad: Optional[set[Franja]] = None
 
+    def __post_init__(self):
+        _validar_disponibilidad(self.disponibilidad)
+
     def esta_disponible(self, dia: int, sesion: int) -> bool:
         return self.disponibilidad is None or (dia, sesion) in self.disponibilidad
+
 
 @dataclass
 class Asignatura:
@@ -20,10 +43,17 @@ class Asignatura:
     grupo_id: str
     sesiones_semanales: int
     tipo_aula_necesaria: str = "normal"
+    max_horas_dia: Optional[int] = None
+    profesor_id: Optional[str] = None
 
     def __post_init__(self):
-        if self.sesiones_semanales < 0:
-            raise ValueError("Las sesiones semanales no pueden ser negativas.")
+        if self.max_horas_dia is not None and (
+            type(self.max_horas_dia) is not int or self.max_horas_dia < 0
+        ):
+            raise ValueError("El máximo diario debe ser un entero no negativo.")
+        if type(self.sesiones_semanales) is not int or self.sesiones_semanales < 0:
+            raise ValueError("Las sesiones semanales deben ser un entero no negativo.")
+
 
 @dataclass
 class Grupo:
@@ -33,8 +63,9 @@ class Grupo:
     numero_alumnos: int
 
     def __post_init__(self):
-        if self.numero_alumnos <= 0:
-            raise ValueError("El número de alumnos debe ser mayor que cero.")
+        if type(self.numero_alumnos) is not int or self.numero_alumnos <= 0:
+            raise ValueError("El número de alumnos debe ser un entero positivo.")
+
 
 @dataclass
 class Aula:
@@ -45,11 +76,13 @@ class Aula:
     disponibilidad: Optional[set[Franja]] = None
 
     def __post_init__(self):
-        if self.capacidad <= 0:
-            raise ValueError("La capacidad del aula debe ser mayor que cero.")
+        _validar_disponibilidad(self.disponibilidad)
+        if type(self.capacidad) is not int or self.capacidad <= 0:
+            raise ValueError("La capacidad del aula debe ser un entero positivo.")
 
     def esta_disponible(self, dia: int, sesion: int) -> bool:
         return self.disponibilidad is None or (dia, sesion) in self.disponibilidad
+
 
 @dataclass
 class Asignacion:
@@ -61,10 +94,7 @@ class Asignacion:
     sesion: int
 
     def __post_init__(self):
-        if not 0 <= self.dia <= 4:
-            raise ValueError("El día debe estar entre 0 (lunes) y 4 (viernes).")
-        if not 0 <= self.sesion <= 5:
-            raise ValueError("La sesión debe estar entre 0 y 5.")
+        _validar_franja(self.dia, self.sesion)
 
     @property
     def franja(self) -> Franja:
