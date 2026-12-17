@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-salida/
-*.zip
-.idea/
-.vscode/
-.DS_Store
