@@ -1,0 +1,189 @@
+{
+  "calendario": {
+    "dias": [
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes"
+    ],
+    "horas": [
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00"
+    ]
+  },
+  "max_horas_dia_asignatura": 2,
+  "profesores": [
+    {
+      "id": "P1",
+      "nombre": "Profesor 1",
+      "no_disponible": [
+        "Lunes 09:00",
+        "Martes 11:00",
+        "Martes 12:00",
+        "Miércoles 10:00",
+        "Jueves 10:00",
+        "Jueves 11:00",
+        "Viernes 11:00"
+      ]
+    },
+    {
+      "id": "P2",
+      "nombre": "Profesor 2",
+      "no_disponible": [
+        "Lunes 14:00",
+        "Miércoles 09:00",
+        "Viernes 11:00"
+      ]
+    },
+    {
+      "id": "P3",
+      "nombre": "Profesor 3",
+      "no_disponible": [
+        "Martes 14:00",
+        "Miércoles 09:00"
+      ]
+    },
+    {
+      "id": "P4",
+      "nombre": "Profesor 4",
+      "no_disponible": [
+        "Lunes 10:00",
+        "Martes 13:00",
+        "Jueves 13:00"
+      ]
+    }
+  ],
+  "grupos": [
+    {
+      "id": "G1",
+      "nombre": "Grupo 1",
+      "alumnos": 28
+    },
+    {
+      "id": "G2",
+      "nombre": "Grupo 2",
+      "alumnos": 21
+    }
+  ],
+  "aulas": [
+    {
+      "id": "A1",
+      "nombre": "Aula 1",
+      "capacidad": 60,
+      "tipo": "teoria"
+    },
+    {
+      "id": "A2",
+      "nombre": "Aula 2",
+      "capacidad": 60,
+      "tipo": "teoria"
+    },
+    {
+      "id": "L1",
+      "nombre": "Lab 1",
+      "capacidad": 60,
+      "tipo": "laboratorio"
+    },
+    {
+      "id": "L2",
+      "nombre": "Lab 2",
+      "capacidad": 60,
+      "tipo": "laboratorio"
+    }
+  ],
+  "asignaturas": [
+    {
+      "id": "G1-S1",
+      "nombre": "Asignatura 1",
+      "grupo": "G1",
+      "profesor": "P1",
+      "horas": 4,
+      "tipo_aula": "laboratorio"
+    },
+    {
+      "id": "G1-S2",
+      "nombre": "Asignatura 2",
+      "grupo": "G1",
+      "profesor": "P2",
+      "horas": 2,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G1-S3",
+      "nombre": "Asignatura 3",
+      "grupo": "G1",
+      "profesor": "P3",
+      "horas": 3,
+      "tipo_aula": "laboratorio"
+    },
+    {
+      "id": "G1-S4",
+      "nombre": "Asignatura 4",
+      "grupo": "G1",
+      "profesor": "P4",
+      "horas": 2,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G1-S5",
+      "nombre": "Asignatura 5",
+      "grupo": "G1",
+      "profesor": "P2",
+      "horas": 2,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G1-S6",
+      "nombre": "Asignatura 6",
+      "grupo": "G1",
+      "profesor": "P4",
+      "horas": 2,
+      "tipo_aula": "laboratorio"
+    },
+    {
+      "id": "G2-S1",
+      "nombre": "Asignatura 1",
+      "grupo": "G2",
+      "profesor": "P3",
+      "horas": 3,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G2-S2",
+      "nombre": "Asignatura 2",
+      "grupo": "G2",
+      "profesor": "P1",
+      "horas": 2,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G2-S3",
+      "nombre": "Asignatura 3",
+      "grupo": "G2",
+      "profesor": "P2",
+      "horas": 4,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G2-S4",
+      "nombre": "Asignatura 4",
+      "grupo": "G2",
+      "profesor": "P4",
+      "horas": 3,
+      "tipo_aula": "teoria"
+    },
+    {
+      "id": "G2-S5",
+      "nombre": "Asignatura 5",
+      "grupo": "G2",
+      "profesor": "P1",
+      "horas": 3,
+      "tipo_aula": "teoria"
+    }
+  ]
+}
